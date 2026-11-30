@@ -237,12 +237,15 @@ class CronparserDataFrequency {
 
 class CronparserRequest {
   String expression;
+  String? timezone;
 
   CronparserRequest({
     required this.expression,
+    this.timezone,
   });
 
   Map<String, dynamic> toJson() => {
       'expression': expression,
+      if (timezone != null) 'timezone': timezone,
     };
 }

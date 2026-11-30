@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_cronparser: ^1.2.6
+  apiverve_cronparser: ^1.2.7
 ```
 
 Then run:
@@ -34,7 +34,8 @@ void main() async {
 
   try {
     final response = await client.execute({
-      'expression': '0 9 * * 1-5'
+      'expression': '0 9 * * 1-5',
+      'timezone': 'America/New_York'
     });
 
     print('Status: ${response.status}');

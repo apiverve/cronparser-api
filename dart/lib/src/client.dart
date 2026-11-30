@@ -49,7 +49,8 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/cronparser?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [expression] (required) - The cron expression to parse (5-field or 6-field format)
+/// * [expression] (required) - The cron expression to parse: 5-field, 6-field (leading seconds), a macro such as @daily, Quartz 7-field with * year, or AWS cron(...)
+/// * [timezone] - IANA timezone the schedule runs in (default UTC). nextRuns stay UTC; nextRunsLocal shows the same runs with this zone's offset [format: timezone]
 class CronparserClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class CronparserClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'expression': ValidationRule(type: 'string', required: true),
+    'timezone': ValidationRule(type: 'string', required: false, format: 'timezone'),
   };
 
   CronparserClient(this.apiKey, {
