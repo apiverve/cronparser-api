@@ -35,7 +35,10 @@ require 'apiverve_cronparser'
 client = APIVerve::Cronparser::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute({ expression: "0 9 * * 1-5" })
+response = client.execute({
+  expression: "0 9 * * 1-5",
+  timezone: "America/New_York"
+})
 
 # Print the response
 puts response
@@ -46,7 +49,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({ expression: "0 9 * * 1-5" })
+  response = client.execute({ expression: "0 9 * * 1-5", timezone: "America/New_York" })
   puts response["data"]
 rescue APIVerve::Cronparser::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"

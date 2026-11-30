@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Cronparser::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ expression: "0 9 * * 1-5" })
+    #   response = client.execute({ expression: "0 9 * * 1-5", timezone: "America/New_York" })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/cronparser?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'expression' => { type: 'string', required: true } }
+      VALIDATION_RULES = { 'expression' => { type: 'string', required: true }, 'timezone' => { type: 'string', required: false, format: 'timezone' } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
