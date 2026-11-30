@@ -18,7 +18,7 @@ def call_cronparser_api():
     """
     try:
         # Query parameters
-        params &#x3D; {&#x27;expression&#x27;: &#x27;0 9 * * 1-5&#x27;}
+        params &#x3D; {&#x27;expression&#x27;: &#x27;0 9 * * 1-5&#x27;, &#x27;timezone&#x27;: &#x27;America/New_York&#x27;}
 
         headers = {
             'x-api-key': API_KEY

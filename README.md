@@ -31,7 +31,8 @@ The Cron Expression Parser API provides a simple, reliable way to integrate cron
 async function callCronExpressionParserAPI() {
     try {
         const params = new URLSearchParams({
-            expression: '0 9 * * 1-5'
+            expression: '0 9 * * 1-5',
+            timezone: 'America/New_York'
         });
 
         const response = await fetch(`https://api.apiverve.com/v1/cronparser?${params}`, {
@@ -54,7 +55,7 @@ callCronExpressionParserAPI();
 ### Using cURL
 
 ```bash
-curl -X GET "https://api.apiverve.com/v1/cronparser?expression=0%209%20*%20*%201-5" \
+curl -X GET "https://api.apiverve.com/v1/cronparser?expression=0%209%20*%20*%201-5&timezone=America%2FNew_York" \
   -H "x-api-key: YOUR_API_KEY_HERE"
 ```
 

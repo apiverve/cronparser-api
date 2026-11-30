@@ -15,6 +15,7 @@ public class BasicExample {
             // Query parameters
             Map&lt;String, Object&gt; parameters &#x3D; new HashMap&lt;&gt;();
         parameters.put(&quot;expression&quot;, &quot;0 9 * * 1-5&quot;);
+        parameters.put(&quot;timezone&quot;, &quot;America/New_York&quot;);
 
             // Execute the API request
             APIResponse response = client.execute(parameters);

@@ -15,7 +15,8 @@ async function callCronExpressionParserAPI() {
   try {
     // Query parameters
     const params &#x3D; new URLSearchParams({
-            expression: &#x27;0 9 * * 1-5&#x27;
+            expression: &#x27;0 9 * * 1-5&#x27;,
+            timezone: &#x27;America/New_York&#x27;
         });
 
     const response = await fetch(`${API_URL}?${params}`, {

@@ -29,8 +29,19 @@ paths:
           schema:
             type: string
           required: true
-          description: The cron expression to parse (5-field or 6-field format)
+          description: >-
+            The cron expression to parse: 5-field, 6-field (leading seconds), a
+            macro such as @daily, Quartz 7-field with * year, or AWS cron(...)
           example: 0 9 * * 1-5
+        - name: timezone
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            IANA timezone the schedule runs in (default UTC). nextRuns stay UTC;
+            nextRunsLocal shows the same runs with this zone's offset
+          example: America/New_York
       responses:
         '200':
           description: Successful Response
