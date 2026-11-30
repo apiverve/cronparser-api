@@ -15,7 +15,8 @@ const api = new cronparserAPI({
 
 // Example query
 var query = {
-  expression: "0 9 * * 1-5"
+  expression: "0 9 * * 1-5",
+  timezone: "America/New_York"
 };
 
 // Make the API request using callback

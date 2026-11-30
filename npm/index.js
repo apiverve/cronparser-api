@@ -30,7 +30,7 @@ class cronparserWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/cronparser';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"expression":{"type":"string","required":true}};
+        this.validationRules = {"expression":{"type":"string","required":true},"timezone":{"type":"string","required":false,"format":"timezone"}};
     }
 
     /**
