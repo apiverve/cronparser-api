@@ -67,7 +67,8 @@ namespace APIVerve.API.CronExpressionParser
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "expression", new ValidationRule { Type = "string", Required = true } }
+            { "expression", new ValidationRule { Type = "string", Required = true } },
+            { "timezone", new ValidationRule { Type = "string", Required = false, Format = "timezone" } }
         };
 
         /// <summary>Format validation patterns</summary>
