@@ -27,7 +27,10 @@ use APIVerve\Cronparser\Client;
 $client = new Client('YOUR_API_KEY');
 
 // Make a request
-$response = $client->execute(['expression' => '0 9 * * 1-5']);
+$response = $client->execute([
+    'expression' => '0 9 * * 1-5',
+    'timezone' => 'America/New_York'
+]);
 
 // Print the response
 print_r($response);
@@ -42,7 +45,7 @@ use APIVerve\Cronparser\Exceptions\APIException;
 use APIVerve\Cronparser\Exceptions\ValidationException;
 
 try {
-    $response = $client->execute(['expression' => '0 9 * * 1-5']);
+    $response = $client->execute(['expression' => '0 9 * * 1-5', 'timezone' => 'America/New_York']);
     print_r($response['data']);
 } catch (ValidationException $e) {
     echo "Validation error: " . implode(', ', $e->getErrors());

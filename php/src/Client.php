@@ -15,7 +15,7 @@ use APIVerve\Cronparser\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['expression' => '0 9 * * 1-5']);
+ * $response = $client->execute(['expression' => '0 9 * * 1-5', 'timezone' => 'America/New_York']);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,8 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'expression' => ['type' => 'string', 'required' => true]
+        'expression' => ['type' => 'string', 'required' => true],
+        'timezone' => ['type' => 'string', 'required' => false, 'format' => 'timezone']
     ];
 
     /**
