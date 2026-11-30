@@ -24,7 +24,8 @@ class ValidationError(CronparserAPIClientError):
 class CronparserAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "expression": {"type": "string", "required": True}
+        "expression": {"type": "string", "required": True},
+        "timezone": {"type": "string", "required": False, "format": "timezone"}
     }
 
     # Format validation patterns

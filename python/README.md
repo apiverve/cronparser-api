@@ -43,7 +43,10 @@ from apiverve_cronexpressionparser.apiClient import CronparserAPIClient
 # Initialize the client with your APIVerve API key
 api = CronparserAPIClient("[YOUR_API_KEY]")
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 try:
     # Make the API call
@@ -81,7 +84,10 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 ```
 
 ###### Simple Request
@@ -222,7 +228,10 @@ from apiverve_cronexpressionparser.apiClient import CronparserAPIClient, Cronpar
 
 api = CronparserAPIClient("[YOUR_API_KEY]")
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 try:
     result = api.execute(query)
@@ -243,7 +252,10 @@ from apiverve_cronexpressionparser.apiClient import CronparserAPIClient, Cronpar
 
 api = CronparserAPIClient("[YOUR_API_KEY]")
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 try:
     result = api.execute(query)
@@ -277,7 +289,10 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_cronexpressionparser.apiClient import CronparserAPIClient, CronparserAPIClientError
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 # Using context manager ensures proper cleanup
 with CronparserAPIClient("[YOUR_API_KEY]") as api:
@@ -303,7 +318,10 @@ from apiverve_cronexpressionparser.apiClient import CronparserAPIClient
 # Enable debug mode
 api = CronparserAPIClient("[YOUR_API_KEY]", debug=True)
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 # Debug information will be printed to console
 result = api.execute(query)
@@ -318,7 +336,10 @@ from apiverve_cronexpressionparser.apiClient import CronparserAPIClient
 
 api = CronparserAPIClient("[YOUR_API_KEY]")
 
-query = { "expression": "0 9 * * 1-5" }
+query = {
+    "expression": "0 9 * * 1-5",
+    "timezone": "America/New_York"
+}
 
 try:
     result = api.execute(query)
