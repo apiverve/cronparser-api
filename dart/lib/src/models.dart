@@ -63,6 +63,9 @@ class CronparserData {
   String? description;
   CronparserDataFrequency? frequency;
   List<String>? nextRuns;
+  String? timezone;
+  List<String>? nextRunsLocal;
+  String? normalizedExpression;
 
   CronparserData({
     this.expression,
@@ -72,6 +75,9 @@ class CronparserData {
     this.description,
     this.frequency,
     this.nextRuns,
+    this.timezone,
+    this.nextRunsLocal,
+    this.normalizedExpression,
   });
 
   factory CronparserData.fromJson(Map<String, dynamic> json) => CronparserData(
@@ -82,6 +88,9 @@ class CronparserData {
       description: json['description'],
       frequency: json['frequency'] != null ? CronparserDataFrequency.fromJson(json['frequency']) : null,
       nextRuns: (json['nextRuns'] as List?)?.cast<String>(),
+      timezone: json['timezone'],
+      nextRunsLocal: (json['nextRunsLocal'] as List?)?.cast<String>(),
+      normalizedExpression: json['normalizedExpression'],
     );
 }
 
