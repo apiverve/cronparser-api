@@ -25,13 +25,16 @@ declare module '@apiverve/cronparser' {
 
 
   interface CronExpressionParserData {
-      expression:  null | string;
-      isValid:     boolean | null;
-      format:      null | string;
-      fields:      Fields;
-      description: null | string;
-      frequency:   Frequency;
-      nextRuns:    (Date | null)[];
+      expression:           null | string;
+      isValid:              boolean | null;
+      format:               null | string;
+      fields:               Fields;
+      description:          null | string;
+      frequency:            Frequency;
+      nextRuns:             (Date | null)[];
+      timezone:             null | string;
+      nextRunsLocal:        (Date | null)[];
+      normalizedExpression: null | string;
   }
   
   interface Fields {
