@@ -52,6 +52,15 @@ namespace APIVerve.API.CronExpressionParser
 
         [JsonProperty("nextRuns")]
         public DateTimeOffset?[] NextRuns { get; set; }
+
+        [JsonProperty("timezone")]
+        public string Timezone { get; set; }
+
+        [JsonProperty("nextRunsLocal")]
+        public DateTimeOffset?[] NextRunsLocal { get; set; }
+
+        [JsonProperty("normalizedExpression")]
+        public string NormalizedExpression { get; set; }
     }
 
     public partial class Fields

@@ -467,18 +467,27 @@ using (var apiClient = new CronExpressionParserAPIClient("[YOUR_API_KEY]"))
         ]
       }
     },
-    "description": "At 9:00 AM on Monday, Tuesday, Wednesday, Thursday, Friday",
+    "description": "At 9:00 AM on Monday through Friday",
     "frequency": {
       "type": "Daily",
       "interval": "day"
     },
     "nextRuns": [
-      "2026-02-19T09:00:00.000Z",
-      "2026-02-20T09:00:00.000Z",
-      "2026-02-21T09:00:00.000Z",
-      "2026-02-24T09:00:00.000Z",
-      "2026-02-25T09:00:00.000Z"
-    ]
+      "2026-12-10T09:00:00.000Z",
+      "2026-12-11T09:00:00.000Z",
+      "2026-12-14T09:00:00.000Z",
+      "2026-12-15T09:00:00.000Z",
+      "2026-12-16T09:00:00.000Z"
+    ],
+    "timezone": "UTC",
+    "nextRunsLocal": [
+      "2026-12-10T09:00:00.000+00:00",
+      "2026-12-11T09:00:00.000+00:00",
+      "2026-12-14T09:00:00.000+00:00",
+      "2026-12-15T09:00:00.000+00:00",
+      "2026-12-16T09:00:00.000+00:00"
+    ],
+    "normalizedExpression": "0 9 * * 1-5"
   }
 }
 ```
